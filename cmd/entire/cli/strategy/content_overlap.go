@@ -8,9 +8,10 @@ import (
 	"path/filepath"
 
 	"github.com/entireio/cli/cmd/entire/cli/logging"
-	"github.com/go-git/go-git/v5"
-	"github.com/go-git/go-git/v5/plumbing"
-	"github.com/go-git/go-git/v5/plumbing/object"
+	"github.com/go-git/go-git/v6"
+	"github.com/go-git/go-git/v6/plumbing"
+	"github.com/go-git/go-git/v6/plumbing/format/config"
+	"github.com/go-git/go-git/v6/plumbing/object"
 )
 
 // Content-aware overlap detection for checkpoint management.
@@ -513,7 +514,7 @@ func workingTreeMatchesCommit(worktreeRoot, filePath string, commitHash plumbing
 	if err != nil {
 		return false
 	}
-	h := plumbing.NewHasher(plumbing.BlobObject, int64(len(diskContent)))
+	h := plumbing.NewHasher(config.SHA1, plumbing.BlobObject, int64(len(diskContent)))
 	if _, err := h.Write(diskContent); err != nil {
 		return false
 	}
